@@ -1,0 +1,198 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* Main body with gradient background and centered layout */
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    padding: 20px;
+}
+
+/* Main container with glass-morphism effect */
+.container {
+    width: 100%;
+    max-width: 650px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(10px); /* Creates frosted glass effect */
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    animation: slideIn 0.5s ease-out;
+}
+
+/* Slide-in animation for container entrance */
+@keyframes slideIn {
+    from { opacity: 0; transform: translateY(-20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* Main heading with gradient color and shadow */
+h1 {
+    color: #667eea;
+    margin-bottom: 30px;
+    font-size: 2em;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+
+/* Fade-in animation for quiz sections */
+#quiz-container, #results-container {
+    animation: fadeIn 0.4s ease-in;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Question number indicator */
+#question-number {
+    color: #764ba2;
+    font-weight: 600;
+    margin-bottom: 15px;
+    font-size: 0.9em;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+/* Main question text */
+#question {
+    font-size: 1.6em;
+    margin-bottom: 30px;
+    color: #2d3748;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+
+/* Grid layout for answer buttons */
+.choices-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr; /* Two columns */
+    gap: 12px;
+    margin-bottom: 30px;
+}
+
+/* Default answer button style */
+.answer-btn {
+    padding: 18px;
+    border: 2px solid #667eea;
+    background: white;
+    color: #667eea;
+    font-size: 1em;
+    font-weight: 500;
+    cursor: pointer;
+    border-radius: 12px;
+    transition: all 0.3s ease;
+}
+
+/* Hover effect for answer buttons */
+.answer-btn:hover:not(.correct):not(.incorrect):not(:disabled) {
+    background: #667eea;
+    color: white;
+    transform: translateY(-2px); /* Lift effect */
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* Correct answer styling - green */
+.correct {
+    background: #10b981 !important;
+    color: white !important;
+    border-color: #10b981 !important;
+    transform: scale(1.02); /* Slight grow effect */
+}
+
+/* Incorrect answer styling - red */
+.incorrect {
+    background: #ef4444 !important;
+    color: white !important;
+    border-color: #ef4444 !important;
+}
+
+
+/* Next and Restart button styles with gradient */
+#next-btn, #restart-btn {
+    padding: 14px 32px;
+    font-size: 1.1em;
+    font-weight: 600;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    border-radius: 50px; /* Pill-shaped button */
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+}
+
+/* Hover effect for action buttons */
+#next-btn:hover:not(:disabled), #restart-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(102, 126, 234, 0.6);
+}
+
+/* Disabled state for Next button */
+#next-btn:disabled {
+    background: #cbd5e0;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+
+/* Results heading - success green */
+#results-container h2 {
+    color: #10b981;
+    font-size: 2em;
+    margin-bottom: 20px;
+}
+
+/* Final score display */
+#final-score {
+    font-size: 1.3em;
+    color: #667eea;
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+/* Summary list container */
+#summary-list {
+    list-style: none;
+    text-align: left;
+    margin: 20px 0 30px;
+}
+
+/* Individual summary list items */
+#summary-list li {
+    padding: 12px;
+    margin-bottom: 10px;
+    background: #f7fafc;
+    border-radius: 8px;
+    border-left: 4px solid #667eea; /* Accent border */
+    line-height: 1.6;
+}
+
+
+/* Hide elements */
+.hidden {
+    display: none;
+}
+
+/* Mobile optimization for screens under 600px */
+@media (max-width: 600px) {
+    .choices-grid {
+        grid-template-columns: 1fr; /* Single column on mobile */
+    }
+    h1 {
+        font-size: 1.5em;
+    }
+    #question {
+        font-size: 1.3em;
+    }
+}
